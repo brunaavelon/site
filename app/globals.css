@@ -1,0 +1,20 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;color:#233244;background:#FBF7F3;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.ph{background-image:repeating-linear-gradient(45deg,#e9edf4 0,#e9edf4 12px,#dfe5f0 12px,#dfe5f0 24px)}
+.navlink{position:relative;font-size:15px;font-weight:700;color:#3a4250;transition:color .2s}
+.navlink:hover{color:#E11A7C}
+.svc{transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 28px 46px -28px rgba(23,58,122,.4)}
+.wabtn{transition:transform .2s,box-shadow .2s}
+.wabtn:hover{transform:translateY(-2px);box-shadow:0 18px 32px -10px rgba(225,26,124,.6)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pulsering{0%{box-shadow:0 0 0 0 rgba(37,164,85,.5)}70%{box-shadow:0 0 0 16px rgba(37,164,85,0)}100%{box-shadow:0 0 0 0 rgba(37,164,85,0)}}
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.faqplus{transition:transform .25s}
+details[open] .faqplus{transform:rotate(45deg)}
+.chip{transition:background .2s,color .2s}
+.footerlink{font-size:14px;color:#aebbd6;transition:color .2s}
+.footerlink:hover{color:#fff}
