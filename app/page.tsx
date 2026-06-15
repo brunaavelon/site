@@ -1,4 +1,5 @@
 import Nav from "./Nav"
+import Image from "next/image"
 
 const WA_LINK = "https://wa.me/5532991614407?text=Ol%C3%A1%2C%20Bruna!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento.";
 const WA_DUVIDA = "https://wa.me/5532991614407?text=Ol%C3%A1%2C%20Bruna!%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida.";
@@ -111,7 +112,7 @@ export default function Home() {
           </div>
           <div style={{ position: "relative" }}>
             <div style={{ borderRadius: "22px", height: "clamp(380px,46vw,470px)", border: "1px solid #e6ddd4", position: "relative", overflow: "hidden", boxShadow: "0 30px 56px -30px rgba(23,58,122,.4)" }}>
-              <img src="/assets/bruna-retrato.png" alt="Bruna Morone, enfermeira" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%", display: "block" }} />
+              <Image src="/assets/bruna-retrato.png" alt="Bruna Morone, enfermeira" fill priority sizes="(max-width:768px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "center 18%" }} />
             </div>
             <div style={{ position: "absolute", left: "-16px", bottom: "-22px", background: "#fff", borderRadius: "16px", padding: "15px 19px", boxShadow: "0 22px 38px -18px rgba(23,58,122,.45)", display: "flex", alignItems: "center", gap: "13px", maxWidth: "300px" }}>
               <img src="/assets/logo-mark.png" style={{ height: "38px" }} alt="" />
@@ -162,10 +163,10 @@ export default function Home() {
           <div style={{ position: "relative" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               <div style={{ borderRadius: "22px", height: "clamp(340px,40vw,430px)", border: "1px solid #e6ddd4", position: "relative", overflow: "hidden", boxShadow: "0 30px 56px -30px rgba(23,58,122,.4)" }}>
-                <img src="/assets/bruna-sobre.png" alt="Retrato de Bruna Morone" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%", display: "block" }} />
+                <Image src="/assets/bruna-sobre.png" alt="Retrato de Bruna Morone" fill sizes="(max-width:768px) 100vw, 40vw" style={{ objectFit: "cover", objectPosition: "center 20%" }} />
               </div>
               <div style={{ borderRadius: "22px", height: "clamp(413px,47vw,533px)", border: "1px solid #e6ddd4", position: "relative", overflow: "hidden", boxShadow: "0 24px 48px -28px rgba(23,58,122,.4)" }}>
-                <img src="/assets/bruna-congresso.png" alt="Bruna Morone no Congresso de Feridas da Zona da Mata Mineira" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "53% 48%", display: "block" }} />
+                <Image src="/assets/bruna-congresso.png" alt="Bruna Morone no Congresso de Feridas da Zona da Mata Mineira" fill sizes="(max-width:768px) 100vw, 40vw" style={{ objectFit: "cover", objectPosition: "53% 48%" }} />
                 <div style={{ position: "absolute", left: "14px", bottom: "14px", right: "14px", background: "rgba(23,58,122,.9)", color: "#fff", borderRadius: "11px", padding: "9px 14px", fontSize: "12.5px", fontWeight: 700, lineHeight: 1.3 }}>1º Congresso de Feridas da Zona da Mata Mineira</div>
               </div>
             </div>
@@ -311,7 +312,7 @@ export default function Home() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: "24px", marginTop: "44px" }}>
             <div style={{ background: "#fff", border: "1px solid #efe9e2", borderRadius: "22px", overflow: "hidden", position: "relative" }}>
               <div style={{ height: "clamp(210px,27vw,260px)", position: "relative", overflow: "hidden" }}>
-                <img src="/assets/atend-domiciliar.png" alt="Bruna realizando atendimento domiciliar com laserterapia em Juiz de Fora" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 32%", display: "block" }} />
+                <Image src="/assets/atend-domiciliar.png" alt="Bruna realizando atendimento domiciliar com laserterapia em Juiz de Fora" fill sizes="(max-width:768px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "center 32%" }} />
               </div>
               <div style={{ padding: "30px 30px 34px" }}>
                 <span style={{ display: "inline-flex", width: "52px", height: "52px", borderRadius: "14px", background: "#FCEEF3", alignItems: "center", justifyContent: "center", marginTop: "-56px", position: "relative", border: "4px solid #fff" }}>
@@ -323,7 +324,7 @@ export default function Home() {
             </div>
             <div style={{ background: "#fff", border: "1px solid #efe9e2", borderRadius: "22px", overflow: "hidden", position: "relative" }}>
               <div style={{ height: "clamp(210px,27vw,260px)", position: "relative", overflow: "hidden" }}>
-                <img src="/assets/atend-consultorio.png" alt="Bruna realizando tratamento de ferida no consultório em Juiz de Fora" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 28%", display: "block" }} />
+                <Image src="/assets/atend-consultorio.png" alt="Bruna realizando tratamento de ferida no consultório em Juiz de Fora" fill sizes="(max-width:768px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "center 28%" }} />
               </div>
               <div style={{ padding: "30px 30px 34px" }}>
                 <span style={{ display: "inline-flex", width: "52px", height: "52px", borderRadius: "14px", background: "#EEF3FB", alignItems: "center", justifyContent: "center", marginTop: "-56px", position: "relative", border: "4px solid #fff" }}>
