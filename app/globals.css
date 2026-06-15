@@ -16,5 +16,38 @@ details>summary::-webkit-details-marker{display:none}
 .faqplus{transition:transform .25s}
 details[open] .faqplus{transform:rotate(45deg)}
 .chip{transition:background .2s,color .2s}
+.parcerias{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:center;text-align:center}
+@media(max-width:640px){.parcerias{flex-direction:column;gap:10px}}
 .footerlink{font-size:14px;color:#aebbd6;transition:color .2s}
 .footerlink:hover{color:#fff}
+.nav-links{display:flex;align-items:center;gap:30px}
+@media(max-width:768px){.nav-links{display:none}}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:40px}
+.strip-desktop{display:inline-flex}
+.strip-mobile{display:none}
+@media(max-width:767px){.strip-desktop{display:none}.strip-mobile{display:inline-flex}}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px;align-items:center;justify-content:center;flex-shrink:0}
+@media(max-width:768px){.hamburger{display:flex}}
+.nav-logo-img{height:46px}
+.nav-logo-name{font-size:21px;letter-spacing:.16em}
+.nav-logo-sub{font-size:10px;letter-spacing:.32em}
+@media(max-width:400px){.nav-logo-img{height:44px}.nav-logo-name{font-size:19px;letter-spacing:.12em}.nav-logo-sub{font-size:9.5px;letter-spacing:.2em}}
+.mobile-menu{border-top:1px solid #efe9e2;padding:20px 24px 28px;display:flex;flex-direction:column;gap:4px}
+.mobile-navlink{font-size:19px;font-weight:700;color:#173A7A;padding:13px 0;border-bottom:1px solid #efe9e2;display:block}
+.mobile-navlink:last-of-type{border-bottom:none}
+.nav-wa{display:inline-flex}
+@media(max-width:768px){.nav-wa{display:none}}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:900px){.footer-brand{grid-column:1 / -1}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr;gap:24px}}
+.hero-stats{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap;align-items:center}
+.hero-pair{display:contents}
+.hero-vdiv{width:1px;background:#e6ddd4;align-self:stretch}
+.hero-hdiv{width:1px;background:#e6ddd4;align-self:stretch}
+@media(max-width:640px){
+  .hero-stats{display:flex;flex-direction:column;gap:0}
+  .hero-pair{display:flex;align-items:center;gap:20px;padding-bottom:16px}
+  .hero-vdiv{width:1px;height:44px;flex-shrink:0}
+  .hero-hdiv{width:100%;height:1px;margin-bottom:16px}
+  .hero-laser{text-align:center}
+}

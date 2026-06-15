@@ -1,3 +1,5 @@
+import Nav from "./Nav"
+
 const WA_LINK = "https://wa.me/5532991614407?text=Ol%C3%A1%2C%20Bruna!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento.";
 const WA_DUVIDA = "https://wa.me/5532991614407?text=Ol%C3%A1%2C%20Bruna!%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida.";
 const SERIF = "'Cormorant Garamond', serif";
@@ -21,18 +23,19 @@ function WhatsAppIcon({ size = 16, color = "#fff" }: { size?: number; color?: st
 
 export default function Home() {
   return (
-    <div style={{ overflowX: "hidden" }}>
+    <div style={{ overflowX: "clip" }}>
 
       {/* ============ TOP STRIP ============ */}
       <div style={{ background: "#173A7A", color: "#dfe6f2", fontSize: "13px", fontWeight: 600 }}>
         <div style={{ maxWidth: "1180px", margin: "0 auto", padding: "9px 24px", display: "flex", flexWrap: "wrap", gap: "10px 26px", alignItems: "center", justifyContent: "space-between" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+          {/* desktop/tablet */}
+          <span className="strip-desktop" style={{ alignItems: "center", gap: "8px" }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBCFE0" strokeWidth={2}>
               <path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z" /><circle cx="12" cy="10" r="2.2" />
             </svg>
             Av. Barão do Rio Branco, 2595 · Centro · Juiz de Fora–MG
           </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "18px" }}>
+          <span className="strip-desktop" style={{ alignItems: "center", gap: "18px" }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "7px" }}>
               <PhoneIcon />
               (32) 99161-4407
@@ -44,32 +47,25 @@ export default function Home() {
               @enfbrunamorone
             </span>
           </span>
+          {/* mobile */}
+          <span className="strip-mobile" style={{ alignItems: "center", gap: "8px" }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBCFE0" strokeWidth={2}>
+              <path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z" /><circle cx="12" cy="10" r="2.2" />
+            </svg>
+            Juiz de Fora–MG
+          </span>
+          <span className="strip-mobile" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#FBCFE0" }} />
+          <span className="strip-mobile" style={{ alignItems: "center", gap: "7px" }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBCFE0" strokeWidth={2}>
+              <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1.3" fill="#FBCFE0" stroke="none" />
+            </svg>
+            @enfbrunamorone
+          </span>
         </div>
       </div>
 
       {/* ============ NAV ============ */}
-      <div style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(251,247,243,.88)", backdropFilter: "blur(10px)", borderBottom: "1px solid #efe9e2" }}>
-        <div style={{ maxWidth: "1180px", margin: "0 auto", padding: "14px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px" }}>
-          <a href="#topo" style={{ display: "flex", alignItems: "center", gap: "13px" }}>
-            <img src="/assets/logo-mark.png" alt="Símbolo Bruna Morone" style={{ height: "46px", width: "auto", display: "block" }} />
-            <span style={{ lineHeight: 1 }}>
-              <span style={{ display: "block", fontFamily: SERIF, fontWeight: 700, fontSize: "21px", letterSpacing: ".16em", color: "#173A7A", whiteSpace: "nowrap" }}>BRUNA MORONE</span>
-              <span style={{ display: "block", fontSize: "10px", fontWeight: 800, letterSpacing: ".32em", color: "#E11A7C", marginTop: "3px", whiteSpace: "nowrap" }}>ENFERMEIRA · COREN-MG 437521</span>
-            </span>
-          </a>
-          <div style={{ display: "flex", alignItems: "center", gap: "30px" }}>
-            <a href="#servicos" className="navlink">Serviços</a>
-            <a href="#atendimento" className="navlink">Atendimento</a>
-            <a href="#sobre" className="navlink">Sobre</a>
-            <a href="#faq" className="navlink">Perguntas</a>
-            <a href="#contato" className="navlink">Contato</a>
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="wabtn" style={{ display: "inline-flex", alignItems: "center", gap: "9px", background: "#E11A7C", color: "#fff", fontWeight: 800, fontSize: "14.5px", padding: "11px 21px", borderRadius: "999px", boxShadow: "0 12px 22px -10px rgba(225,26,124,.6)" }}>
-              <WhatsAppIcon size={16} />
-              WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
+      <Nav />
 
       {/* ============ HERO ============ */}
       <div id="topo" style={{ background: "#FBF7F3", position: "relative", overflow: "hidden" }}>
@@ -79,13 +75,13 @@ export default function Home() {
           <div>
             <div style={{ display: "inline-flex", alignItems: "center", gap: "9px", background: "#fff", border: "1px solid #f0dce6", borderRadius: "999px", padding: "8px 16px" }}>
               <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#23a455" }} />
-              <span style={{ fontSize: "12.5px", fontWeight: 800, letterSpacing: ".04em", color: "#173A7A" }}>Juiz de Fora e região da Zona da Mata · MG</span>
+              <span style={{ fontSize: "12.5px", fontWeight: 800, letterSpacing: ".04em", color: "#173A7A" }}>Juiz de Fora e região – MG</span>
             </div>
             <h1 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: "clamp(32px,4.1vw,48px)", lineHeight: 1.1, color: "#173A7A", marginTop: "22px", letterSpacing: "-.01em" }}>
               Tratamento de Feridas em <span style={{ fontStyle: "italic", color: "#E11A7C" }}>Juiz de Fora</span> com Atendimento Domiciliar
             </h1>
             <p style={{ fontSize: "clamp(16px,1.6vw,18.5px)", lineHeight: 1.6, color: "#5c616d", marginTop: "20px", maxWidth: "500px" }}>
-              Enfermeira especialista em tratamento de feridas, escaras, pé diabético, lesão por pressão e laserterapia em Juiz de Fora. <span style={{ color: "#173A7A", fontWeight: 800 }}>Seguro, eficaz e indolor.</span>
+              Enfermeira especialista em tratamento de feridas, escaras, pé diabético, lesão por pressão e laserterapia em Juiz de Fora. <span style={{ color: "#173A7A", fontWeight: 800 }}>Técnica e cuidado especializado.</span>
             </p>
             <div style={{ display: "flex", gap: "14px", marginTop: "32px", flexWrap: "wrap" }}>
               <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="wabtn" style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#E11A7C", color: "#fff", fontWeight: 800, fontSize: "16px", padding: "16px 28px", borderRadius: "999px", boxShadow: "0 14px 26px -10px rgba(225,26,124,.6)" }}>
@@ -94,18 +90,20 @@ export default function Home() {
               </a>
               <a href="#servicos" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#fff", color: "#173A7A", border: "1.5px solid #d9d2ca", fontWeight: 800, fontSize: "16px", padding: "16px 26px", borderRadius: "999px" }}>Ver serviços</a>
             </div>
-            <div style={{ display: "flex", gap: "28px", marginTop: "38px", flexWrap: "wrap" }}>
-              <div>
-                <div style={{ fontFamily: SERIF, fontSize: "28px", fontWeight: 700, color: "#173A7A", whiteSpace: "nowrap" }}>Domiciliar</div>
-                <div style={{ fontSize: "13px", color: "#868b96", fontWeight: 600 }}>no conforto do seu lar</div>
+            <div className="hero-stats">
+              <div className="hero-pair">
+                <div>
+                  <div style={{ fontFamily: SERIF, fontSize: "28px", fontWeight: 700, color: "#173A7A", whiteSpace: "nowrap" }}>Domiciliar</div>
+                  <div style={{ fontSize: "13px", color: "#868b96", fontWeight: 600 }}>no conforto do seu lar</div>
+                </div>
+                <div className="hero-vdiv" />
+                <div>
+                  <div style={{ fontFamily: SERIF, fontSize: "28px", fontWeight: 700, color: "#173A7A", whiteSpace: "nowrap" }}>Consultório</div>
+                  <div style={{ fontSize: "13px", color: "#868b96", fontWeight: 600 }}>Ed. Lux · sala 1504</div>
+                </div>
               </div>
-              <div style={{ width: "1px", background: "#e6ddd4" }} />
-              <div>
-                <div style={{ fontFamily: SERIF, fontSize: "28px", fontWeight: 700, color: "#173A7A", whiteSpace: "nowrap" }}>Consultório</div>
-                <div style={{ fontSize: "13px", color: "#868b96", fontWeight: 600 }}>Ed. Lux · sala 1504</div>
-              </div>
-              <div style={{ width: "1px", background: "#e6ddd4" }} />
-              <div>
+              <div className="hero-hdiv" />
+              <div className="hero-laser">
                 <div style={{ fontFamily: SERIF, fontSize: "28px", fontWeight: 700, color: "#173A7A", whiteSpace: "nowrap" }}>Laser &amp; ILIB</div>
                 <div style={{ fontSize: "13px", color: "#868b96", fontWeight: 600 }}>terapias modernas</div>
               </div>
@@ -130,7 +128,7 @@ export default function Home() {
             {
               bg: "#FCEEF3", stroke: "#E11A7C",
               icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E11A7C" strokeWidth={2} strokeLinecap="round"><path d="M20 6 9 17l-5-5" /></svg>,
-              text: <><b style={{ color: "#173A7A" }}>Seguro, eficaz<br />e indolor</b></>
+              text: <><b style={{ color: "#173A7A" }}>Técnica e cuidado<br />especializado</b></>
             },
             {
               bg: "#EEF3FB", stroke: "#1E5BB8",
@@ -177,10 +175,10 @@ export default function Home() {
             <div style={{ fontSize: "13px", fontWeight: 800, letterSpacing: ".2em", textTransform: "uppercase", color: "#E11A7C" }}>Sobre a Bruna</div>
             <h2 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: "clamp(34px,4.4vw,50px)", lineHeight: 1.12, color: "#173A7A", marginTop: "14px" }}>Especialista em feridas,<br />do começo ao fim da cicatrização.</h2>
             <p style={{ fontSize: "16.5px", lineHeight: 1.7, color: "#5c616d", marginTop: "22px", maxWidth: "540px" }}>
-              Enfermeira formada pela <b style={{ color: "#173A7A" }}>UFJF (2015)</b> e registrada no <b style={{ color: "#173A7A" }}>Coren-MG 437521</b>, Bruna Morone é especialista em tratamento avançado de feridas e laserterapia, com atendimento domiciliar em Juiz de Fora e região da Zona da Mata.
+              Enfermeira formada pela <b style={{ color: "#173A7A" }}>UFJF (2015)</b> e registrada no <b style={{ color: "#173A7A" }}>Coren-MG 437521</b>, Bruna Morone é especialista em tratamento avançado de feridas e laserterapia, com atendimento domiciliar em Juiz de Fora e região.
             </p>
             <p style={{ fontSize: "15.5px", lineHeight: 1.72, color: "#5c616d", marginTop: "16px", maxWidth: "540px", fontStyle: "italic", borderLeft: "3px solid #FBCFE0", paddingLeft: "18px" }}>
-              &ldquo;Me formei em enfermagem em 2015 e, desde lá, venho construindo conhecimento na área. Já fui professora de curso técnico de enfermagem e atuei em uma clínica de endoscopia, até me apaixonar pelas feridas em 2020. Fiz minha especialização e resolvi me dedicar a cuidar de pessoas com feridas. Hoje carrego muitos cursos, pacientes, sucessos, altas e muitas alegrias na bagagem — e é muito gratificante poder dar qualidade de vida e dignidade aos meus pacientes.&rdquo;
+              &ldquo;Me formei em enfermagem em 2015 e, desde lá, venho construindo conhecimento na área. Já fui professora de curso técnico de enfermagem e atuei em uma clínica de endoscopia, até me apaixonar pelas feridas em 2020. Fiz minha especialização e resolvi me dedicar a cuidar de pessoas com feridas. Hoje carrego muitos cursos, pacientes, sucessos, altas e muitas alegrias na bagagem. É muito gratificante poder dar qualidade de vida e dignidade aos meus pacientes.&rdquo;
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "9px", marginTop: "24px", maxWidth: "560px" }}>
               {["Tratamento avançado de feridas","Pacientes acamados","Curativos especiais","Escaras","Pé diabético","Feridas pós-cirúrgicas","Lesões por pressão"].map((chip) => (
@@ -191,7 +189,7 @@ export default function Home() {
               <div style={{ fontSize: "12px", fontWeight: 800, letterSpacing: ".18em", textTransform: "uppercase", color: "#E11A7C", marginBottom: "14px" }}>Formação &amp; Titulação</div>
               <div style={{ display: "flex", flexDirection: "column", gap: "11px" }}>
                 {[
-                  <>Graduação em <b style={{ color: "#173A7A" }}>Enfermagem — UFJF (2015)</b></>,
+                  <>Graduação em <b style={{ color: "#173A7A" }}>Enfermagem, UFJF (2015)</b></>,
                   <>Pós-graduação em <b style={{ color: "#173A7A" }}>Dermatologia</b> · especialização em Feridas (2021)</>,
                   <>Capacitação em <b style={{ color: "#173A7A" }}>Laserterapia</b></>,
                   <>Cursos e congressos de feridas · <b style={{ color: "#173A7A" }}>Coren-MG 437521</b></>,
@@ -223,7 +221,7 @@ export default function Home() {
           <div style={{ textAlign: "center", maxWidth: "680px", margin: "0 auto" }}>
             <div style={{ fontSize: "13px", fontWeight: 800, letterSpacing: ".2em", textTransform: "uppercase", color: "#E11A7C" }}>Serviços &amp; Especialidades</div>
             <h2 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: "clamp(34px,4.6vw,52px)", lineHeight: 1.05, color: "#173A7A", marginTop: "14px" }}>Tratamentos para cada necessidade</h2>
-            <p style={{ fontSize: "16.5px", lineHeight: 1.6, color: "#5c616d", marginTop: "14px" }}>Da cicatrização de feridas às terapias com laser, um cuidado completo e personalizado — com atendimento domiciliar em Juiz de Fora e região da Zona da Mata, ou no consultório.</p>
+            <p style={{ fontSize: "16.5px", lineHeight: 1.6, color: "#5c616d", marginTop: "14px" }}>Da cicatrização de feridas às terapias com laser, um cuidado completo e personalizado, com atendimento domiciliar em Juiz de Fora e região ou no consultório.</p>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(270px,1fr))", gap: "24px", marginTop: "46px" }}>
@@ -320,7 +318,7 @@ export default function Home() {
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E11A7C" strokeWidth={1.9}><path d="M3 11.5 12 4l9 7.5" /><path d="M5 10v9h14v-9" /><path d="M10.5 13.5h3v5.5h-3z" /></svg>
                 </span>
                 <h3 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "28px", color: "#173A7A", marginTop: "14px" }}>Atendimento domiciliar</h3>
-                <p style={{ fontSize: "15.5px", lineHeight: 1.6, color: "#5c616d", marginTop: "10px" }}>Atendimento domiciliar em Juiz de Fora e região da Zona da Mata, no conforto e na segurança do seu lar. Ideal para curativos, pós-operatório, pacientes acamados, idosos e quem tem dificuldade de locomoção — com toda a estrutura e cuidado.</p>
+                <p style={{ fontSize: "15.5px", lineHeight: 1.6, color: "#5c616d", marginTop: "10px" }}>Atendimento domiciliar em Juiz de Fora e região, no conforto e na segurança do seu lar. Ideal para curativos, pós-operatório, pacientes acamados, idosos e quem tem dificuldade de locomoção, com toda a estrutura e cuidado.</p>
               </div>
             </div>
             <div style={{ background: "#fff", border: "1px solid #efe9e2", borderRadius: "22px", overflow: "hidden", position: "relative" }}>
@@ -332,14 +330,14 @@ export default function Home() {
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E5BB8" strokeWidth={1.9}><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 7h6M9 11h6M9 15h3" /></svg>
                 </span>
                 <h3 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "28px", color: "#173A7A", marginTop: "14px" }}>Consultório</h3>
-                <p style={{ fontSize: "15.5px", lineHeight: 1.6, color: "#5c616d", marginTop: "10px" }}>Av. Barão do Rio Branco, 2595 — Edifício Lux, sala 1504, Centro de Juiz de Fora. Ambiente preparado e acolhedor para a sua consulta e tratamentos.</p>
+                <p style={{ fontSize: "15.5px", lineHeight: 1.6, color: "#5c616d", marginTop: "10px" }}>Av. Barão do Rio Branco, 2595, Edifício Lux, sala 1504, Centro de Juiz de Fora. Ambiente preparado e acolhedor para a sua consulta e tratamentos.</p>
               </div>
             </div>
           </div>
-          <div style={{ marginTop: "30px", background: "#fff", border: "1px solid #efe9e2", borderRadius: "22px", padding: "clamp(24px,3vw,34px)", display: "flex", flexWrap: "wrap", gap: "18px 30px", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+          <div className="parcerias" style={{ marginTop: "30px", background: "#fff", border: "1px solid #efe9e2", borderRadius: "22px", padding: "clamp(24px,3vw,34px)" }}>
             <span style={{ fontSize: "13px", fontWeight: 800, letterSpacing: ".16em", textTransform: "uppercase", color: "#868b96" }}>Parcerias</span>
             <span style={{ fontSize: "16px", fontWeight: 800, color: "#173A7A" }}>Associação dos Aposentados, Pensionistas e Idosos de Juiz de Fora</span>
-            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#E11A7C" }} />
+            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#E11A7C", display: "inline-block" }} />
             <span style={{ fontSize: "16px", fontWeight: 800, color: "#173A7A" }}>Plan Minas</span>
           </div>
         </div>
@@ -356,15 +354,15 @@ export default function Home() {
             {[
               {
                 q: "Quanto custa o tratamento de feridas em Juiz de Fora?",
-                a: "O valor varia conforme o tipo e a gravidade da ferida, a frequência das trocas de curativo e as coberturas necessárias — por isso cada caso recebe uma avaliação individual. Me chame no WhatsApp para conversarmos e montar um plano de cuidado sob medida para você, no consultório ou com atendimento domiciliar em Juiz de Fora e região da Zona da Mata.",
+                a: "O valor varia conforme o tipo e a gravidade da ferida, a frequência das trocas de curativo e as coberturas necessárias, por isso cada caso recebe uma avaliação individual. Me chame no WhatsApp para conversarmos e montar um plano de cuidado sob medida para você, no consultório ou com atendimento domiciliar em Juiz de Fora e região.",
               },
               {
                 q: "O atendimento é domiciliar?",
-                a: "Sim. Ofereço atendimento domiciliar em Juiz de Fora e região da Zona da Mata, indo até o conforto e a segurança da sua casa — ideal para pacientes acamados, idosos e quem está em pós-operatório. Também atendo no consultório, no Edifício Lux (sala 1504), no Centro de Juiz de Fora.",
+                a: "Sim. Ofereço atendimento domiciliar em Juiz de Fora e região, indo até o conforto e a segurança da sua casa, ideal para pacientes acamados, idosos e quem está em pós-operatório. Também atendo no consultório, no Edifício Lux (sala 1504), no Centro de Juiz de Fora.",
               },
               {
                 q: "O que são escaras?",
-                a: "Escaras, ou lesões por pressão, são feridas que se formam na pele e nos tecidos quando uma região do corpo fica muito tempo sob pressão — comuns em pacientes acamados ou com mobilidade reduzida. Com avaliação adequada, curativos especiais e mudanças de cuidado, é possível tratar e prevenir o seu agravamento.",
+                a: "Escaras, ou lesões por pressão, são feridas que se formam na pele e nos tecidos quando uma região do corpo fica muito tempo sob pressão, comuns em pacientes acamados ou com mobilidade reduzida. Com avaliação adequada, curativos especiais e mudanças de cuidado, é possível tratar e prevenir o seu agravamento.",
               },
               {
                 q: "O tratamento de feridas dói?",
@@ -405,7 +403,7 @@ export default function Home() {
                   <span style={{ flex: "none", width: "40px", height: "40px", borderRadius: "11px", background: "rgba(255,255,255,.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FBCFE0" strokeWidth={2}><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z" /><circle cx="12" cy="10" r="2.2" /></svg>
                   </span>
-                  <div style={{ fontSize: "14.5px", lineHeight: 1.45 }}><b>Endereço</b><br /><span style={{ color: "#cdd8ee" }}>Av. Barão do Rio Branco, 2595 — Ed. Lux, sala 1504 · Centro, Juiz de Fora–MG · 36070-120</span></div>
+                  <div style={{ fontSize: "14.5px", lineHeight: 1.45 }}><b>Endereço</b><br /><span style={{ color: "#cdd8ee" }}>Av. Barão do Rio Branco, 2595, Ed. Lux, sala 1504 · Centro, Juiz de Fora–MG · 36070-120</span></div>
                 </div>
                 <div style={{ display: "flex", gap: "13px", alignItems: "flex-start" }}>
                   <span style={{ flex: "none", width: "40px", height: "40px", borderRadius: "11px", background: "rgba(255,255,255,.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -463,10 +461,10 @@ export default function Home() {
 
       {/* ============ FOOTER ============ */}
       <footer style={{ background: "#0d2348", color: "#aebbd6" }}>
-        <div style={{ maxWidth: "1180px", margin: "0 auto", padding: "56px 24px 40px", display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1.4fr", gap: "40px", flexWrap: "wrap" }}>
+        <div className="footer-grid" style={{ maxWidth: "1180px", margin: "0 auto", padding: "56px 24px 40px" }}>
 
           {/* marca */}
-          <div>
+          <div className="footer-brand">
             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
               <img src="/assets/logo-mark.png" style={{ height: "44px" }} alt="" />
               <div style={{ lineHeight: 1.2 }}>
@@ -475,7 +473,7 @@ export default function Home() {
               </div>
             </div>
             <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#8b9abd", marginTop: "20px", maxWidth: "260px" }}>
-              Especialista em tratamento de feridas, laserterapia e atendimento domiciliar em Juiz de Fora e região da Zona da Mata.
+              Especialista em tratamento de feridas, laserterapia e atendimento domiciliar em Juiz de Fora e região.
             </p>
           </div>
 

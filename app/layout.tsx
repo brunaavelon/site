@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Bruna Morone Enfermeira | Tratamento de Feridas em Juiz de Fora | Atendimento Domiciliar",
-  description: "Enfermeira especialista em tratamento de feridas, escaras, pé diabético, lesão por pressão e laserterapia em Juiz de Fora. Atendimento domiciliar e em consultório. Seguro, eficaz e indolor.",
+  description: "Enfermeira especialista em tratamento de feridas, escaras, pé diabético, lesão por pressão e laserterapia em Juiz de Fora. Atendimento domiciliar e em consultório. Técnica e cuidado especializado.",
   openGraph: {
     title: "Bruna Morone Enfermeira | Tratamento de Feridas em Juiz de Fora",
     description: "Enfermeira especialista em tratamento de feridas, escaras, pé diabético, lesão por pressão e laserterapia em Juiz de Fora. Atendimento domiciliar e em consultório.",
